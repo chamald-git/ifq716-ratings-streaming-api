@@ -1,0 +1,18 @@
+{
+  "name": "movie-api",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed-poster.js"
+  },
+  "keywords": [],
+  "author": "Chamal Dissanayake (n12765864)",
+  "license": "ISC",
+  "description": "IFQ716 A1 - Node.js Ratings and Streaming API (no framework)",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
