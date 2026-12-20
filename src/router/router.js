@@ -43,4 +43,23 @@ export class Router {
     const method = req.method.toUpperCase();
     const route = pathMatches.find((r) => r.method === method);
     if (!route) {
-      return sendError(res, 405, `Method ${req.method} not allowed
+      return sendError(res, 405, `Method ${req.method} not allowed for ${pathname}`);
+    }
+
+    const match = pathname.match(route.regex);
+    const params = {};
+    route.keys.forEach((key, index) => {
+      params[key] = decodeURIComponent(match[index + 1]);
+    });
+
+    try {
+      await route.handler(req, res, params);
+    } catch (err) {
+      if (err instanceof HttpError) {
+        return sendError(res, err.statusCode, err.message);
+      }
+      console.error('Unhandled handler error:', err);
+      return sendError(res, 500, 'An internal error has occurred');
+    }
+  }
+}
